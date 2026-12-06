@@ -577,4 +577,18 @@ header.topbar{background:rgba(255,255,255,.66); border-bottom:2px solid rgba(226
 </style>
 <div class="dt-chim" aria-hidden="true"></div>
 <div class="dt-tem" role="note" aria-label="Bản dùng thử, chưa thanh toán"><b>DÙNG THỬ</b><i>CHƯA THANH TOÁN</i></div>
+<!-- NÚT ĐẶT MUA -->
+<style id="datmua-css">
+.dt-mua{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483002;
+  display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 20px;border-radius:999px;background:#FFC94D;color:#2a1f00;
+  font:800 16px/1 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:0 4px 0 #d9a21c,0 8px 20px rgba(20,10,60,.28);
+  animation:dtMuaNhip 2.4s ease-in-out infinite}
+.dt-mua:hover{filter:brightness(1.05)}
+.dt-mua:active{transform:translateY(2px);box-shadow:0 2px 0 #d9a21c}
+.dt-mua span{font-size:19px}
+@keyframes dtMuaNhip{0%,88%,100%{transform:scale(1)}94%{transform:scale(1.07)}}
+@media (max-width:600px){.dt-mua{min-height:40px;padding:0 15px;font-size:14.5px;right:8px;bottom:10px}.dt-mua span{font-size:17px}}
+@media print{.dt-mua{display:none}}
+</style>
+<a class="dt-mua" href="https://phieubaitaponline.github.io/?lop=6&mon=To%C3%A1n#mua" target="_blank" rel="noopener" aria-label="Đặt mua phiếu bài tập"><span>🛒</span>Đặt mua</a>
 </body></html>
