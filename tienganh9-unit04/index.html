@@ -553,6 +553,28 @@ table.tf.tk th{white-space:normal; overflow-wrap:break-word; word-break:normal; 
   table.tf.tk .tfb{width:38px; height:38px; font-size:1.2rem;}
 }
 </style>
+<style id="dt-hep">
+/* 15/12/2026: vừa màn hình điện thoại (Zalo) – chữ dài tự xuống dòng, bảng cuộn ngang khi cần, không tràn khung */
+.mh{overflow-wrap:anywhere;}
+.ml-col,.ml-it,.opts>.opt{min-width:0;}
+.ml-it,.opt{overflow-wrap:break-word;}
+table.tf{display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+table.tf>tbody{display:table; width:100%; border-collapse:separate; border-spacing:0 10px;}
+table.tf.tk th{white-space:normal; overflow-wrap:normal; word-break:normal; line-height:1.15; vertical-align:bottom; padding:0 6px;}
+@media (max-width:600px){
+  .opt{overflow-wrap:anywhere;}
+  .opt.word .w{font-size:clamp(1.1rem,6.2vw,2rem); overflow-wrap:anywhere; line-height:1.15;}
+  .opt.word{padding-top:60px;}
+  .ml-it{font-size:.95rem; padding:10px 8px; overflow-wrap:anywhere;}
+  table.tf>tbody{border-spacing:0 6px;}
+  table.tf td{overflow-wrap:break-word;}
+  table.tf.tk{font-size:1rem;}
+  table.tf.tk th{font-size:clamp(.85rem,3.4vw,1.6rem); padding:0 3px;}
+  table.tf.tk td:first-child{padding:8px 6px 8px 10px; min-width:5em;}
+  table.tf.tk td.c{min-width:0; padding:6px 3px;}
+  table.tf.tk .tfb{width:38px; height:38px; font-size:1.2rem;}
+}
+</style>
 </head>
 <body class="part-nhan-biet">
 <header class="topbar">

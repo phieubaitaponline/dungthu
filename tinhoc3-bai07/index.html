@@ -547,7 +547,29 @@ header.topbar{background:rgba(255,255,255,.76); border-bottom:2px solid rgba(165
 .gui-tt{margin:16px auto 0;max-width:640px;padding:10px 16px;border-radius:12px;font-weight:700;text-align:center;line-height:1.45;background:#FFF6E0;color:#7A5200;border:1px solid #F3DFA8}
 .gui-tt:empty{display:none}
 .gui-tt.xong{background:#E6F6EA;color:#1E6B34;border-color:#BFE3C8}
-</style></head>
+</style><style id="dt-hep">
+/* 15/12/2026: vừa màn hình điện thoại (Zalo) – chữ dài tự xuống dòng, bảng cuộn ngang khi cần, không tràn khung */
+.mh{overflow-wrap:anywhere;}
+.ml-col,.ml-it,.opts>.opt{min-width:0;}
+.ml-it,.opt{overflow-wrap:break-word;}
+table.tf{display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+table.tf>tbody{display:table; width:100%; border-collapse:separate; border-spacing:0 10px;}
+table.tf.tk th{white-space:normal; overflow-wrap:normal; word-break:normal; line-height:1.15; vertical-align:bottom; padding:0 6px;}
+@media (max-width:600px){
+  .opt{overflow-wrap:anywhere;}
+  .opt.word .w{font-size:clamp(1.1rem,6.2vw,2rem); overflow-wrap:anywhere; line-height:1.15;}
+  .opt.word{padding-top:60px;}
+  .ml-it{font-size:.95rem; padding:10px 8px; overflow-wrap:anywhere;}
+  table.tf>tbody{border-spacing:0 6px;}
+  table.tf td{overflow-wrap:break-word;}
+  table.tf.tk{font-size:1rem;}
+  table.tf.tk th{font-size:clamp(.85rem,3.4vw,1.6rem); padding:0 3px;}
+  table.tf.tk td:first-child{padding:8px 6px 8px 10px; min-width:5em;}
+  table.tf.tk td.c{min-width:0; padding:6px 3px;}
+  table.tf.tk .tfb{width:38px; height:38px; font-size:1.2rem;}
+}
+</style>
+</head>
 <body class="part-nhan-biet">
 <header class="topbar">
   <div class="teacher"><img src="avatar.jpg" alt="Ảnh giáo viên"><div class="tinfo"><b>TRƯỜNG TIỂU HỌC MẪU</b>HỌ VÀ TÊN: NGUYỄN THỊ MAI<br>LỚP 3A<br>MAIL: <a href="mailto:cogiao.mau@example.com">cogiao.mau@example.com</a><br>SĐT: <a href="tel:0900000000">0900 000 000</a></div></div>
