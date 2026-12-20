@@ -1,0 +1,11 @@
+/* BẢN DÙNG THỬ 20/12/2026 – màu pastel tươi + logo chìm + dải "chưa thanh toán" */
+:root{--bg:#FFF9F3;--brand:#7C6CF0;--brand-d:#5847D8;--brand-l:#EEEAFF;--brand-ll:#F7F5FF;--line:#EFE8F7}
+body{background:#FFF9F3;background-image:radial-gradient(circle at 8% 4%,#FFE4EC 0,transparent 260px),radial-gradient(circle at 96% 10%,#E1EFFF 0,transparent 300px);background-attachment:fixed}
+.dt-chim{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Cg transform='rotate(-24 210 130)' fill='%237C6CF0' font-family='Arial' font-weight='700' text-anchor='middle'%3E%3Ctext x='210' y='118' font-size='26'%3E%F0%9F%93%92 PHI%E1%BA%BEU B%C3%80I T%E1%BA%ACP ONLINE%3C/text%3E%3Ctext x='210' y='152' font-size='19'%3EB%E1%BA%A2N D%C3%99NG TH%E1%BB%AC %C2%B7 CH%C6%AFA THANH TO%C3%81N%3C/text%3E%3C/g%3E%3C/svg%3E")}
+.dt-bang{position:relative;z-index:30;background:linear-gradient(90deg,#FFE4EC,#FFF3D1);color:#7A3550;font-size:14px;padding:8px 16px;text-align:center}
+.dt-bang a{font-weight:800;color:#D63D6B;margin-left:6px}
+.dt-tem{display:inline-block;border:2px double #E05A7A;color:#E05A7A;border-radius:8px;padding:0 8px;font-weight:800;letter-spacing:.06em;font-size:12px;margin-right:6px;background:#fff}
+.ve-dt{display:block;margin:0 0 10px;font-weight:700;text-decoration:none;color:var(--brand-d)}
+.btn.dathang,.dathang{background:linear-gradient(135deg,#FF9A7B,#FF7AA2)!important;color:#fff!important;border:0!important}
+@media print{.dt-chim{opacity:.12}}

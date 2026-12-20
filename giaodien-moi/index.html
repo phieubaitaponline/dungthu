@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiếu bài tập Online – Bản dùng thử</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📒</text></svg>">
+<style>
+:root{--nen:#FFF9F3;--chu:#2E2A47;--phu:#6B6785;--tim:#7C6CF0;--tim2:#EEEAFF;--hong:#FF8FAB;--hong2:#FFE4EC;--xanh:#3CC6A5;--xanh2:#DDF7EF;
+  --vang:#FFC94D;--vang2:#FFF3D1;--lam:#5BA8F5;--lam2:#E1EFFF;--cam:#FF8A5B;--vien:#EFE8F7;--bong:0 6px 22px rgba(124,108,240,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;min-height:100vh;
+  background-image:radial-gradient(circle at 8% 4%,#FFE4EC 0,transparent 260px),radial-gradient(circle at 96% 10%,#E1EFFF 0,transparent 300px),radial-gradient(circle at 50% 100%,#DDF7EF 0,transparent 380px);background-attachment:fixed}
+/* logo chìm */
+.chim{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Cg transform='rotate(-24 210 130)' fill='%237C6CF0' font-family='Arial' font-weight='700' text-anchor='middle'%3E%3Ctext x='210' y='118' font-size='26'%3E%F0%9F%93%92 PHI%E1%BA%BEU B%C3%80I T%E1%BA%ACP ONLINE%3C/text%3E%3Ctext x='210' y='152' font-size='19'%3EB%E1%BA%A2N D%C3%99NG TH%E1%BB%AC %C2%B7 CH%C6%AFA THANH TO%C3%81N%3C/text%3E%3C/g%3E%3C/svg%3E")}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.dau{position:sticky;top:0;z-index:40;background:rgba(255,249,243,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--vien)}
+.dau-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo i{font-style:normal;font-size:26px;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#FFE4EC,#EEEAFF);display:grid;place-items:center}
+.logo b{display:block;font-size:17px;line-height:1.15}
+.logo small{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#C2185B;background:var(--hong2);border-radius:999px;padding:1px 9px;margin-top:2px}
+.dh{display:flex;gap:6px;flex-wrap:wrap}
+.dh a{text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--phu);border:1px solid transparent}
+.dh a.on{background:#fff;color:var(--tim);border-color:var(--vien);box-shadow:var(--bong)}
+.dh a:hover{color:var(--tim)}
+.mua{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;color:#fff;background:linear-gradient(135deg,#FF9A7B,#FF7AA2);
+  padding:9px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(255,122,162,.35);white-space:nowrap;border:0}
+.mua:hover{filter:brightness(1.05)}
+.mua.lon{padding:12px 22px;font-size:17px}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 90px;position:relative}
+.anh-hung{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:stretch;margin:6px 0 18px}
+.the-hung{background:#fff;border-radius:24px;padding:22px 24px;box-shadow:var(--bong);border:1px solid var(--vien);position:relative;overflow:hidden}
+.the-hung h1{margin:0 0 6px;font-size:28px;line-height:1.25}
+.the-hung p{margin:0;color:var(--phu)}
+.tem{display:inline-block;border:3px double #E05A7A;color:#E05A7A;border-radius:10px;padding:2px 12px;font-weight:800;letter-spacing:.08em;transform:rotate(-3deg);margin-bottom:10px;font-size:13px;background:#fff}
+.buoc{display:grid;gap:8px;background:linear-gradient(135deg,#EEEAFF,#E1EFFF);border-radius:24px;padding:16px 18px}
+.buoc div{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.75);border-radius:14px;padding:8px 12px;font-size:14.5px}
+.buoc b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tim);color:#fff;font-size:14px}
+.loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+.chip{border:1px solid var(--vien);background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;color:var(--phu);font-size:14.5px}
+.chip.on{background:var(--tim);border-color:var(--tim);color:#fff}
+.tim-kiem{margin-left:auto;border:1px solid var(--vien);border-radius:999px;padding:8px 14px;min-width:220px;background:#fff;font:inherit}
+.cap{margin:22px 0 10px;font-size:19px;display:flex;align-items:center;gap:8px}
+.cap span{font-size:13px;font-weight:600;color:var(--phu);background:#fff;border:1px solid var(--vien);border-radius:999px;padding:1px 10px}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.mon{background:#fff;border-radius:22px;border:1px solid var(--vien);box-shadow:var(--bong);padding:10px 10px 12px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
+.mon:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(124,108,240,.2)}
+.mon .hinh svg{width:100%;height:auto;display:block;border-radius:16px}
+.mon b{font-size:16.5px;padding:0 4px}
+.mon small{color:var(--phu);font-size:13px;padding:0 4px;display:flex;gap:6px;flex-wrap:wrap}
+.nhan{display:inline-block;border-radius:999px;padding:0 8px;font-weight:700;font-size:12px}
+.n-mo{background:var(--xanh2);color:#16856B}.n-khoa{background:#F3F0F7;color:#8A84A3}
+/* trang môn */
+.dau-mon{display:grid;grid-template-columns:200px 1fr auto;gap:18px;align-items:center;background:#fff;border-radius:24px;border:1px solid var(--vien);box-shadow:var(--bong);padding:14px}
+.dau-mon .hinh svg{width:100%;display:block;border-radius:16px}
+.dau-mon h1{margin:0 0 4px;font-size:26px}
+.dau-mon p{margin:0;color:var(--phu)}
+.lui{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--tim);font-weight:700;margin:0 0 10px}
+.ds{background:#fff;border-radius:22px;border:1px solid var(--vien);box-shadow:var(--bong);overflow:hidden}
+.ds .khoi{padding:10px 16px;background:linear-gradient(90deg,#EEEAFF,#FFF);font-weight:800;color:#5847D8;border-top:1px solid var(--vien)}
+.ds .on{padding:7px 16px;background:var(--vang2);font-weight:700;color:#9A6A00;font-size:14px;border-top:1px solid var(--vien)}
+.ds .khoi:first-child,.ds .on:first-child{border-top:0}
+.dong{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 16px;border-top:1px solid #F6F2FA}
+.dong .so{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13.5px}
+.dong .ten{flex:1;min-width:0}
+.dong .ten b{font-weight:600;display:block}
+.dong .ten small{color:var(--phu);font-size:12.5px}
+.dong.mo{background:linear-gradient(90deg,#F0FBF6,#fff 60%)}
+.dong.mo .so{background:var(--xanh);color:#fff}
+.dong.mo .ten b{color:#1F2F3A}
+.dong.khoa{cursor:pointer;color:#9A95B0}
+.dong.khoa .so{background:#F3F0F7;color:#A9A3BF}
+.dong.khoa:hover{background:#FBF9FD}
+.dong.de .so{border-radius:50%}
+.nut{display:inline-flex;align-items:center;gap:5px;border-radius:12px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--vien);background:#fff;color:var(--chu);white-space:nowrap}
+.nut.chinh{background:var(--tim);border-color:var(--tim);color:#fff}
+.nut.chinh:hover{filter:brightness(1.07)}
+.nut:hover{border-color:#D9CFF5}
+.nut-nhom{display:flex;gap:6px;flex:none}
+.khoa-tag{flex:none;font-size:13px;font-weight:700;color:#A9A3BF;display:flex;align-items:center;gap:4px}
+.mo-nhanh{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:14px 0 6px}
+.the-mo{background:#fff;border:2px solid #BFEBDD;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--bong)}
+.the-mo .loai{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#16856B;text-transform:uppercase}
+.the-mo b{font-size:16px;line-height:1.35}
+.the-mo .nut-nhom{flex-wrap:wrap}
+.goi-y{margin:16px 0;background:linear-gradient(135deg,#FFE4EC,#FFF3D1);border-radius:20px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.goi-y p{margin:0;flex:1;min-width:220px}
+/* kết quả */
+.seg{display:inline-flex;background:#fff;border:1px solid var(--vien);border-radius:999px;padding:4px;gap:4px;box-shadow:var(--bong)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font-weight:700;color:var(--phu)}
+.seg button.on{background:var(--tim);color:#fff}
+.seg small{display:block;font-weight:500;font-size:11.5px;opacity:.85}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 8px;margin:10px 0 0;scrollbar-width:thin}
+.tabs button{flex:none;border:1px solid var(--vien);background:#fff;border-radius:12px 12px 4px 4px;padding:7px 12px;font-weight:600;font-size:14px;color:var(--phu)}
+.tabs button.on{background:var(--tim2);border-color:#CFC6FA;color:#4B3BC8}
+.tabs button.chinh{font-weight:800}
+.khung-bang{background:#fff;border-radius:18px;border:1px solid var(--vien);box-shadow:var(--bong);overflow:auto;max-height:70vh;position:relative}
+table.bang{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100%}
+.bang th,.bang td{border-bottom:1px solid #F1ECF7;border-right:1px solid #F6F2FA;padding:6px 10px;white-space:nowrap;text-align:left;vertical-align:top}
+.bang thead th{position:sticky;top:0;background:#F4F1FF;color:#4B3BC8;z-index:1}
+.bang td.so-dong{color:#B4AFC8;font-size:12px;text-align:right;background:#FCFBFE}
+.bang .d1{background:#DDF7EF;color:#11795F;font-weight:700;text-align:center}
+.bang .d2{background:#FFF3D1;color:#8A6200;font-weight:700;text-align:center}
+.bang .d0{background:#FFE4EC;color:#B3264E;font-weight:700;text-align:center}
+.bang td.dai{white-space:normal;min-width:260px}
+.bang tr.tieu td{font-weight:800;color:#5847D8;background:#FAF8FF}
+.thanh-cong-cu{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.thanh-cong-cu .tim-kiem{margin-left:0}
+.ghi{color:var(--phu);font-size:13.5px}
+.cho{padding:40px;text-align:center;color:var(--phu)}
+.vong{width:34px;height:34px;border-radius:50%;border:4px solid var(--tim2);border-top-color:var(--tim);animation:quay 1s linear infinite;margin:0 auto 10px}
+@keyframes quay{to{transform:rotate(360deg)}}
+/* báo cáo */
+.bc{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;background:#fff;border-radius:24px;border:1px solid var(--vien);box-shadow:var(--bong);padding:22px}
+.bc h1{margin:0 0 8px}
+.bc ul{margin:10px 0 16px;padding-left:20px;color:var(--phu)}
+.bc .anh{background:linear-gradient(135deg,#EEEAFF,#DDF7EF);border-radius:20px;padding:18px;display:grid;gap:10px}
+.bc .anh div{background:#fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;font-weight:700}
+/* hộp thoại */
+.mo-hop{position:fixed;inset:0;background:rgba(46,42,71,.35);display:grid;place-items:center;z-index:60;padding:16px}
+.hop{background:#fff;border-radius:24px;max-width:420px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(46,42,71,.25);text-align:center}
+.hop .bieu{font-size:44px}
+.hop h3{margin:6px 0}
+.hop p{color:var(--phu);margin:0 0 16px}
+.hop .nut-nhom{justify-content:center;flex-wrap:wrap}
+.bao{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#2E2A47;color:#fff;padding:10px 18px;border-radius:999px;z-index:70;font-weight:600;font-size:14.5px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.mua-noi{position:fixed;right:16px;bottom:16px;z-index:45}
+.chan{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--phu);font-size:13px;text-align:center}
+.an{display:none!important}
+@media (max-width:760px){
+  .anh-hung,.bc{grid-template-columns:1fr}
+  .the-hung h1{font-size:22px}
+  .dau-in{gap:8px}
+  .logo b{font-size:15px}
+  .dh{order:3;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .dh a{padding:6px 2px;font-size:13px;text-align:center;white-space:nowrap}
+  .mua-noi{padding:10px 16px;font-size:15px}
+  .buoc{padding:10px}.buoc div{padding:6px 10px;font-size:13.5px}
+  .dau .mua{padding:8px 12px;font-size:14px}
+  .tim-kiem{margin-left:0;min-width:0;width:100%}
+  .luoi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mon{padding:7px 7px 10px;border-radius:18px}
+  .mon b{font-size:15px}
+  .dau-mon{grid-template-columns:110px 1fr}
+  .dau-mon .mua{grid-column:1/-1;justify-content:center}
+  .dau-mon h1{font-size:20px}
+  .dong{flex-wrap:wrap;padding:10px 12px}
+  .dong.mo .nut-nhom{width:100%;padding-left:46px}
+  .mo-nhanh{grid-template-columns:1fr}
+  .mua-noi{right:10px;bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="chim" aria-hidden="true"></div>
+<header class="dau"><div class="dau-in">
+  <a class="logo" href="#"><i>📒</i><span><b>Phiếu bài tập Online</b><small>BẢN DÙNG THỬ</small></span></a>
+  <nav class="dh">
+    <a href="#" data-v="phieu">📚 Phiếu bài tập</a>
+    <a href="#ketqua" data-v="ketqua">📊 Kết quả</a>
+    <a href="#baocao" data-v="baocao">📈 Báo cáo chi tiết</a>
+  </nav>
+  <a class="mua" id="muaDau" href="#" target="_blank" rel="noopener">🛒 Đặt mua</a>
+</div></header>
+<main id="noiDung"></main>
+<div class="chan">Bản dùng thử · Chưa thanh toán · Kết quả học sinh làm thử tự về file báo cáo mẫu.</div>
+<a class="mua mua-noi lon" id="muaNoi" href="#" target="_blank" rel="noopener">🛒 Đặt mua bộ đầy đủ</a>
+<script src="du_lieu.js?v=1"></script>
+<script src="bang_tinh.js?v=1"></script>
+<script>
+'use strict';
+const GOC = '../';                      // thư mục chứa các trang phiếu (bản xem trước nằm 1 cấp dưới kho)
+const MON = window.DT_MON, F = window.DT_FILE;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const khongDau = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+const linkMua = m => m ? 'https://phieubaitaponline.github.io/?lop=' + m.lop + '&mon=' + encodeURIComponent(m.mon_mua) + '#mua' : window.DT_DAT_MUA;
+const linkPhieu = s => new URL(GOC + s + '/', location.href).href;
+let hInst = 0;
+const hinh = m => m.svg.replace(/(id="|url\(#)(g[A-Za-z]+\d*)/g, '$1$2_' + (++hInst));
+function bao(t) { const b = document.createElement('div'); b.className = 'bao'; b.textContent = t; document.body.appendChild(b); setTimeout(() => b.remove(), 2200); }
+async function chep(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (x) { } a.remove(); }
+  bao('✅ Đã sao chép link phiếu');
+}
+function hop(bieu, tieuDe, chu, nut) {
+  const d = document.createElement('div'); d.className = 'mo-hop';
+  d.innerHTML = `<div class="hop" role="dialog" aria-modal="true"><div class="bieu">${bieu}</div><h3>${esc(tieuDe)}</h3><p>${chu}</p><div class="nut-nhom">${nut}<button class="nut" data-dong>Để sau</button></div></div>`;
+  d.onclick = e => { if (e.target === d || e.target.hasAttribute('data-dong')) d.remove(); };
+  document.body.appendChild(d);
+}
+function datMua(m) { $('#muaDau').href = linkMua(m); $('#muaNoi').href = linkMua(m); $('#muaNoi').textContent = m ? '🛒 Đặt mua ' + m.ten : '🛒 Đặt mua bộ đầy đủ'; }
+
+// ---------- màn chọn môn ----------
+let lopChon = (() => { try { return sessionStorage.getItem('dt_lop') || ''; } catch (e) { return ''; } })(), tuKhoa = '';
+function veTrangChu() {
+  datMua(null);
+  const lops = Array.from(new Set(MON.map(m => m.lop))).sort((a, b) => a - b);
+  const tongMo = MON.reduce((s, m) => s + m.mo.length, 0);
+  $('#noiDung').innerHTML = `
+  <section class="anh-hung">
+    <div class="the-hung"><div class="tem">DÙNG THỬ · CHƯA THANH TOÁN</div>
+      <h1>Chọn môn để làm thử phiếu bài tập</h1>
+      <p>${MON.length} môn từ lớp 1 đến lớp 12. Mỗi môn mở sẵn <b>1 bài học + 1 đề ôn luyện</b> (${tongMo} phiếu) để thầy cô và học sinh làm thử; các phiếu còn lại có trong bộ đầy đủ.</p>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="mua" href="${window.DT_DAT_MUA}" target="_blank" rel="noopener">🛒 Đặt mua</a><a class="nut" href="#ketqua">📊 Xem kết quả làm thử</a></div>
+    </div>
+    <div class="buoc">
+      <div><b>1</b>Bấm vào thẻ môn – lớp cần xem</div>
+      <div><b>2</b>Mở phiếu có dấu ▶ (hoặc sao chép link gửi học sinh)</div>
+      <div><b>3</b>Học sinh nhập họ tên, lớp rồi làm bài</div>
+      <div><b>4</b>Xem điểm ở <a href="#ketqua">Kết quả</a> và <a href="#baocao">Báo cáo chi tiết</a></div>
+    </div>
+  </section>
+  <div class="loc" id="loc"><button class="chip" data-l="">Tất cả</button>${lops.map(l => `<button class="chip" data-l="${l}">Lớp ${l}</button>`).join('')}
+    <input class="tim-kiem" id="tk" placeholder="🔎 Tìm môn…" value="${esc(tuKhoa)}"></div>
+  <div id="luoiMon"></div>`;
+  $('#loc').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; lopChon = b.dataset.l; try { sessionStorage.setItem('dt_lop', lopChon); } catch (x) { } veLuoi(); };
+  $('#tk').oninput = e => { tuKhoa = e.target.value; veLuoi(); };
+  veLuoi();
+}
+function veLuoi() {
+  document.querySelectorAll('#loc .chip').forEach(b => b.classList.toggle('on', b.dataset.l === String(lopChon)));
+  const k = khongDau(tuKhoa).trim();
+  const ds = MON.filter(m => (!lopChon || String(m.lop) === String(lopChon)) && (!k || khongDau(m.ten).includes(k)));
+  const nhom = {};
+  ds.forEach(m => (nhom[m.lop] = nhom[m.lop] || []).push(m));
+  $('#luoiMon').innerHTML = Object.keys(nhom).sort((a, b) => a - b).map(l => `
+    <h2 class="cap">Lớp ${l} <span>${nhom[l].length} môn</span></h2>
+    <div class="luoi">${nhom[l].map(m => `<a class="mon" href="#mon/${m.ma}"><div class="hinh">${hinh(m)}</div><b>${esc(m.ten)}</b>
+      <small><span class="nhan n-mo">▶ ${m.mo.length} phiếu mở</span>${m.tong > m.mo.length ? `<span class="nhan n-khoa">🔒 ${m.tong - m.mo.length} phiếu trong bộ</span>` : ''}</small></a>`).join('')}</div>`).join('')
+    || '<p class="cho">Không có môn phù hợp.</p>';
+}
+
+// ---------- màn môn ----------
+function nutMo(s) { return `<span class="nut-nhom"><a class="nut chinh" href="${GOC}${s}/" target="_blank" rel="noopener">▶ Mở</a><button class="nut" data-chep="${s}" title="Sao chép link phiếu">📋 Sao chép link</button></span>`; }
+function veMon(ma) {
+  const m = MON.find(x => x.ma === ma);
+  if (!m) { location.hash = ''; return; }
+  datMua(m);
+  const khoa = m.tong - m.mo.length;
+  let stt = 0;
+  const dong = m.ds.map(it => {
+    if (it.k === 'khoi') return `<div class="khoi">${esc(it.t)}</div>`;
+    if (it.k === 'on') return `<div class="on">📝 ${esc(it.t)}</div>`;
+    stt++;
+    const de = it.k === 'de', so = de ? 'Đ' : stt;
+    if (it.s) return `<div class="dong mo${de ? ' de' : ''}"><span class="so">${so}</span><span class="ten"><b>${esc(it.t)}</b><small>${de ? 'Đề ôn luyện' : 'Phiếu bài học'} · mở để dùng thử</small></span>${nutMo(it.s)}</div>`;
+    return `<div class="dong khoa${de ? ' de' : ''}" data-khoa="1"><span class="so">${so}</span><span class="ten"><b>${esc(it.t)}</b></span><span class="khoa-tag">🔒 Khoá</span></div>`;
+  }).join('');
+  $('#noiDung').innerHTML = `
+    <a class="lui" href="#">← Tất cả môn</a>
+    <section class="dau-mon"><div class="hinh">${hinh(m)}</div>
+      <div><h1>${esc(m.ten)}</h1><p>${m.mo.length} phiếu mở để dùng thử${khoa > 0 ? ' · ' + khoa + ' phiếu khác có trong bộ đầy đủ' : ''}. Mở phiếu, nhập họ tên và lớp rồi làm bài.</p></div>
+      <a class="mua lon" href="${linkMua(m)}" target="_blank" rel="noopener">🛒 Đặt mua bộ ${esc(m.ten)}</a></section>
+    <h2 class="cap">▶ Mở để dùng thử</h2>
+    <div class="mo-nhanh">${m.mo.map(p => { const de = /(de\d|thpt|ontap|vao10)/.test(p.s); return `<div class="the-mo"><span class="loai">${de ? '📝 Đề ôn luyện' : '📘 Phiếu bài học'}</span><b>${esc(p.t)}</b>${nutMo(p.s)}</div>`; }).join('')}</div>
+    <h2 class="cap">📚 Toàn bộ phiếu của bộ <span>${m.tong} phiếu</span></h2>
+    <div class="ds">${dong}${khoa <= 0 ? `<div class="dong khoa" data-khoa="1"><span class="so">…</span><span class="ten"><b>Các phiếu khác của bộ ${esc(m.ten)}</b></span><span class="khoa-tag">🔒 Khoá</span></div>` : ''}</div>
+    <div class="goi-y"><p>🔓 Muốn mở khoá toàn bộ phiếu, có file báo cáo riêng cho lớp mình và trang quản lý kết quả?</p><a class="mua" href="${linkMua(m)}" target="_blank" rel="noopener">🛒 Đặt mua</a></div>`;
+  $('#noiDung').onclick = e => {
+    const c = e.target.closest('[data-chep]'); if (c) { chep(linkPhieu(c.dataset.chep)); return; }
+    const k = e.target.closest('[data-khoa]');
+    if (k) hop('🔒', 'Phiếu này có trong bộ đầy đủ', 'Bản dùng thử chỉ mở 1 bài học và 1 đề ôn luyện mỗi môn. Đặt mua để mở khoá toàn bộ phiếu của bộ ' + esc(m.ten) + '.',
+      `<a class="mua" href="${linkMua(m)}" target="_blank" rel="noopener">🛒 Đặt mua</a>`);
+  };
+}
+
+// ---------- màn kết quả ----------
+const TEN_MON = { Toan: 'Toán', TiengViet: 'Tiếng Việt', TiengAnh: 'Tiếng Anh', NguVan: 'Ngữ văn', KhoaHoc: 'Khoa học', LSDL: 'LS&ĐL', TinHoc: 'Tin học', TNXH: 'TN-XH',
+  KHTN: 'KHTN', VatLi: 'Vật lí', HoaHoc: 'Hoá học', SinhHoc: 'Sinh học', LichSu: 'Lịch sử', DiaLi: 'Địa lí', DiaLy: 'Địa lí' };
+function tenTab(t) {
+  const m = t.match(/^([A-Za-z]+?)(\d+)_(.+)$/); if (!m || !TEN_MON[m[1]]) return t;
+  let s = m[3].replace(/_THPT$/, ' (THPT)').replace(/^Bai0*(\d+)/, 'Bài $1').replace(/^Unit0*(\d+)/, 'Unit $1').replace(/^OnTap0*(\d+)/, 'Ôn tập $1')
+    .replace(/^(GK1|CK1|GK2|CN)De(\d+)/, '$1 Đề $2').replace(/_Vao10$/, ' (vào 10)').replace(/_50$/, ' (50 câu)').replace(/CungCo$/, ' củng cố');
+  return TEN_MON[m[1]] + ' ' + m[2] + ' · ' + s;
+}
+const KQ = { file: null, tab: null, ds: null, rows: null, loc: '', xem: 200 };
+function ketQuaMacDinh() { try { return sessionStorage.getItem('dt_kq') || (lopChon && +lopChon >= 6 ? 'thcs' : 'th'); } catch (e) { return 'th'; } }
+async function veKetQua(file, tab) {
+  datMua(null);
+  file = F[file] ? file : ketQuaMacDinh();
+  try { sessionStorage.setItem('dt_kq', file); } catch (e) { }
+  const doiFile = KQ.file !== file; KQ.file = file;
+  $('#noiDung').innerHTML = `
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <div><h1 style="margin:0;font-size:26px">📊 Kết quả làm thử</h1><div class="ghi">Mỗi tab là một trang của file báo cáo. Học sinh nộp bài → kết quả tự về đây (chỉ xem).</div></div>
+      <div class="seg" id="seg">${Object.keys(F).map(k => `<button data-f="${k}" class="${k === file ? 'on' : ''}">${esc(F[k].ten)}<small>${esc(F[k].phu)}</small></button>`).join('')}</div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="thanh-cong-cu"><input class="tim-kiem" id="tkKq" placeholder="🔎 Lọc theo tên, lớp, bài…" value="${esc(KQ.loc)}"><button class="nut" id="lamMoi">⟳ Làm mới</button><span class="ghi" id="ghiKq"></span>
+      <a class="nut" href="#baocao" style="margin-left:auto">📈 Báo cáo chi tiết</a></div>
+    <div class="khung-bang" id="bang"><div class="cho"><div class="vong"></div>Đang mở file báo cáo…</div></div>`;
+  $('#seg').onclick = e => { const b = e.target.closest('button'); if (b) location.hash = 'ketqua/' + b.dataset.f; };
+  $('#tkKq').oninput = e => { KQ.loc = e.target.value; KQ.xem = 200; veBang(); };
+  $('#lamMoi').onclick = () => taiKetQua(file, KQ.tab, true);
+  await taiKetQua(file, tab || (doiFile ? null : KQ.tab), false);
+}
+async function taiKetQua(file, tab, moi) {
+  try {
+    const ds = (await DT_BANG.dsTrang(F[file].id, moi)).filter(x => !/^(Link bài tập|Hàng đợi)$/.test(x.ten));
+    const uuTien = ['Thống kê', 'Tổng hợp', 'Các lần làm'];
+    ds.sort((a, b) => ((uuTien.indexOf(a.ten) + 1 || 99) - (uuTien.indexOf(b.ten) + 1 || 99)));
+    KQ.ds = ds;
+    if (!tab || !ds.some(x => x.ten === tab)) tab = ds.some(x => x.ten === 'Tổng hợp') ? 'Tổng hợp' : ds[0].ten;
+    KQ.tab = tab;
+    $('#tabs').innerHTML = ds.map(x => `<button data-t="${esc(x.ten)}" class="${x.ten === tab ? 'on' : ''}${uuTien.includes(x.ten) ? ' chinh' : ''}">${uuTien.includes(x.ten) ? (x.ten === 'Thống kê' ? '📈 ' : '🧾 ') : ''}${esc(tenTab(x.ten))}</button>`).join('');
+    $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; history.replaceState(null, '', '#ketqua/' + file + '/' + encodeURIComponent(b.dataset.t)); taiKetQua(file, b.dataset.t, false); };
+    const on = $('#tabs .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    $('#bang').innerHTML = '<div class="cho"><div class="vong"></div>Đang tải trang ' + esc(tenTab(tab)) + '…</div>';
+    const x = ds.find(y => y.ten === tab);
+    KQ.rows = await DT_BANG.trang(F[file].id, x.gid, moi);
+    KQ.xem = 200;
+    veBang();
+  } catch (e) {
+    $('#bang').innerHTML = '<div class="cho">⚠️ ' + esc(e.message) + '<br>Thử bấm "Làm mới".</div>';
+  }
+}
+function veBang() {
+  let rows = (KQ.rows || []).map(r => r.slice());
+  // bỏ cột, dòng trống ở cuối
+  let nc = 0; rows.forEach(r => { for (let j = r.length - 1; j >= 0; j--) if (String(r[j]).trim()) { nc = Math.max(nc, j + 1); break; } });
+  rows = rows.map(r => { r.length = nc; return Array.from(r, v => v == null ? '' : v); });
+  while (rows.length && !rows[rows.length - 1].some(v => String(v).trim())) rows.pop();
+  const thongKe = KQ.tab === 'Thống kê';
+  if (!rows.length) { $('#bang').innerHTML = '<div class="cho">Trang này chưa có dữ liệu.</div>'; $('#ghiKq').textContent = ''; return; }
+  const head = thongKe ? null : rows[0];
+  let body = thongKe ? rows : rows.slice(1);
+  if (!thongKe) body = body.filter(r => r.some(v => String(v).trim()));
+  const k = khongDau(KQ.loc).trim();
+  const loc = k ? body.filter(r => khongDau(r.join(' ')).includes(k)) : body;
+  const hien = loc.slice(0, KQ.xem);
+  $('#ghiKq').textContent = thongKe ? '' : (k ? loc.length + '/' + body.length + ' dòng' : body.length + ' dòng');
+  const o = v => { const t = String(v).trim(); return t === 'Đ' ? '<td class="d1">Đ</td>' : t === 'Đ2' ? '<td class="d2">Đ2</td>' : t === 'S' ? '<td class="d0">S</td>' : `<td${t.length > 60 ? ' class="dai"' : ''}>${esc(t)}</td>`; };
+  $('#bang').innerHTML = `<table class="bang">${head ? `<thead><tr><th>#</th>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${hien.map((r, i) => {
+    const tieu = thongKe && r.filter(v => String(v).trim()).length === 1 && i > 0 && !/^\d/.test(r[0]);
+    return `<tr${tieu ? ' class="tieu"' : ''}><td class="so-dong">${thongKe ? i + 1 : body.indexOf(r) + 2}</td>${r.map(o).join('')}</tr>`;
+  }).join('')}</tbody></table>${loc.length > hien.length ? `<div class="cho"><button class="nut" id="xemThem">Xem thêm ${Math.min(200, loc.length - hien.length)} dòng (còn ${loc.length - hien.length})</button></div>` : ''}`;
+  const x = $('#xemThem'); if (x) x.onclick = () => { KQ.xem += 200; veBang(); };
+}
+
+// ---------- màn báo cáo chi tiết (giới thiệu + mở) ----------
+function veBaoCao() {
+  datMua(null);
+  $('#noiDung').innerHTML = `
+  <section class="bc"><div><div class="tem">DÙNG THỬ · CHƯA THANH TOÁN</div><h1>📈 Báo cáo chi tiết</h1>
+    <p class="ghi" style="font-size:15px">Trang quản lý kết quả giống bản thầy cô nhận khi mua – ở bản dùng thử vào thẳng, không cần mã.</p>
+    <ul><li>Tổng quan, kết quả từng lượt, báo cáo theo lớp, theo học sinh</li><li>Câu hỏi học sinh hay sai, nhận xét tự động</li><li>Xuất PDF · Word · Excel (bản dùng thử có logo chìm)</li></ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="nut chinh" style="padding:12px 20px;font-size:16px" href="baocao/">📈 Mở báo cáo chi tiết</a><a class="mua" href="${window.DT_DAT_MUA}" target="_blank" rel="noopener">🛒 Đặt mua</a></div></div>
+    <div class="anh"><div><span>📊 Tổng quan</span><span>✔</span></div><div><span>🏫 Theo lớp</span><span>✔</span></div><div><span>👦 Theo học sinh</span><span>✔</span></div><div><span>❓ Câu hay sai</span><span>✔</span></div><div><span>⬇ PDF · Word · Excel</span><span>✔</span></div></div>
+  </section>`;
+}
+
+// ---------- điều hướng ----------
+function dieuHuong() {
+  const h = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
+  const v = h[0] === 'mon' ? 'phieu' : h[0] === 'ketqua' ? 'ketqua' : h[0] === 'baocao' ? 'baocao' : 'phieu';
+  document.querySelectorAll('.dh a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  $('#noiDung').onclick = null;
+  if (h[0] === 'mon') veMon(h[1]);
+  else if (h[0] === 'ketqua') veKetQua(h[1], h.slice(2).join('/') || null);
+  else if (h[0] === 'baocao') veBaoCao();
+  else veTrangChu();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', dieuHuong);
+dieuHuong();
+</script>
+</body>
+</html>
