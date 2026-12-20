@@ -24,7 +24,8 @@ button{font:inherit;cursor:pointer}
 .logo b{display:block;font-size:17px;line-height:1.15}
 .logo small{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#C2185B;background:var(--hong2);border-radius:999px;padding:1px 9px;margin-top:2px}
 .dh{display:flex;gap:6px;flex-wrap:wrap}
-.dh a{text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--phu);border:1px solid transparent}
+.dh a{text-decoration:none;padding:11px 22px;border-radius:999px;font-weight:700;font-size:18px;color:var(--phu);border:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
+.dh a .ic{width:30px;height:30px;vertical-align:middle}
 .dh a.on{background:#fff;color:var(--tim);border-color:var(--vien);box-shadow:var(--bong)}
 .dh a:hover{color:var(--tim)}
 .mua{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;color:#fff;background:linear-gradient(135deg,#FF9A7B,#FF7AA2);
@@ -43,7 +44,16 @@ main{max-width:1180px;margin:0 auto;padding:18px 16px 90px;position:relative}
 .loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
 .chip{border:1px solid var(--vien);background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;color:var(--phu);font-size:14.5px}
 .chip.on{background:var(--tim);border-color:var(--tim);color:#fff}
-.tim-kiem{margin-left:auto;border:1px solid var(--vien);border-radius:999px;padding:8px 14px;min-width:220px;background:#fff;font:inherit}
+.ic{width:1.35em;height:1.35em;vertical-align:-.3em;object-fit:contain;flex:none}
+.logo i img{width:34px;height:34px}
+.the-gv{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;border:1px solid var(--vien);box-shadow:var(--bong);padding:14px 18px;margin:6px 0 16px;flex-wrap:wrap}
+.anh-gv{width:74px;height:74px;border-radius:50%;object-fit:cover;border:4px solid var(--tim2)}
+.tt-gv{display:flex;flex-direction:column;line-height:1.35;flex:1 1 180px;min-width:0}
+.tt-gv b{font-size:19px;color:#3B2A8F;letter-spacing:.02em}
+.tt-gv span{color:var(--phu);font-size:14px}
+.nhan-mau{display:inline-block;width:max-content;font-size:11.5px!important;font-weight:800;letter-spacing:.06em;color:#C2185B!important;background:var(--hong2);border-radius:999px;padding:1px 10px;margin-bottom:3px}
+.ghi-gv{margin:0 0 0 auto;max-width:360px;color:var(--phu);font-size:13.5px;background:var(--vang2);border-radius:14px;padding:8px 12px}
+.tim-kiem{background-image:url("icon/tim.png")!important;background-repeat:no-repeat!important;background-position:12px center!important;background-size:20px!important;padding-left:40px!important;margin-left:auto;border:1px solid var(--vien);border-radius:999px;padding:8px 14px;min-width:220px;background:#fff;font:inherit}
 .cap{margin:22px 0 10px;font-size:19px;display:flex;align-items:center;gap:8px}
 .cap span{font-size:13px;font-weight:600;color:var(--phu);background:#fff;border:1px solid var(--vien);border-radius:999px;padding:1px 10px}
 .luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
@@ -137,7 +147,14 @@ table.bang{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:
   .dau-in{gap:8px}
   .logo b{font-size:15px}
   .dh{order:3;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  .dh a{padding:6px 2px;font-size:13px;text-align:center;white-space:nowrap}
+  .dh a{padding:8px 2px;font-size:14px;justify-content:center;white-space:nowrap;flex-direction:column;gap:2px}
+  .dh a .ic{width:28px;height:28px}
+  .ghi-gv{margin:0;max-width:none}
+  .anh-gv{width:56px;height:56px}
+  .the-gv{gap:10px 12px;padding:12px 14px}
+  .tt-gv b{font-size:17px}
+  .tt-gv span{font-size:13px}
+  .ghi-gv{font-size:12.5px;padding:6px 10px}
   .mua-noi{padding:10px 16px;font-size:15px}
   .buoc{padding:10px}.buoc div{padding:6px 10px;font-size:13.5px}
   .dau .mua{padding:8px 12px;font-size:14px}
@@ -158,17 +175,17 @@ table.bang{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:
 <body>
 <div class="chim" aria-hidden="true"></div>
 <header class="dau"><div class="dau-in">
-  <a class="logo" href="#"><i>📒</i><span><b>Phiếu bài tập Online</b><small>BẢN DÙNG THỬ</small></span></a>
+  <a class="logo" href="#"><i><img src="icon/logo.png" alt=""></i><span><b>Phiếu bài tập Online</b><small>BẢN DÙNG THỬ</small></span></a>
   <nav class="dh">
-    <a href="#" data-v="phieu">📚 Phiếu bài tập</a>
-    <a href="#ketqua" data-v="ketqua">📊 Kết quả</a>
-    <a href="#baocao" data-v="baocao">📈 Báo cáo chi tiết</a>
+    <a href="#" data-v="phieu"><img class="ic" src="icon/sach.png" alt=""> Phiếu bài tập</a>
+    <a href="#ketqua" data-v="ketqua"><img class="ic" src="icon/kq.png" alt=""> Kết quả</a>
+    <a href="#baocao" data-v="baocao"><img class="ic" src="icon/bc.png" alt=""> Báo cáo chi tiết</a>
   </nav>
-  <a class="mua" id="muaDau" href="#" target="_blank" rel="noopener">🛒 Đặt mua</a>
+  <a class="mua" id="muaDau" href="#" target="_blank" rel="noopener"><img class="ic" src="icon/mua.png" alt=""> Đặt mua</a>
 </div></header>
 <main id="noiDung"></main>
 <div class="chan">Bản dùng thử · Chưa thanh toán · Kết quả học sinh làm thử tự về file báo cáo mẫu.</div>
-<a class="mua mua-noi lon" id="muaNoi" href="#" target="_blank" rel="noopener">🛒 Đặt mua bộ đầy đủ</a>
+<a class="mua mua-noi lon" id="muaNoi" href="#" target="_blank" rel="noopener"><img class="ic" src="icon/mua.png" alt=""> Đặt mua bộ đầy đủ</a>
 <script src="du_lieu.js?v=1"></script>
 <script src="bang_tinh.js?v=1"></script>
 <script>
@@ -194,7 +211,7 @@ function hop(bieu, tieuDe, chu, nut) {
   d.onclick = e => { if (e.target === d || e.target.hasAttribute('data-dong')) d.remove(); };
   document.body.appendChild(d);
 }
-function datMua(m) { $('#muaDau').href = linkMua(m); $('#muaNoi').href = linkMua(m); $('#muaNoi').textContent = m ? '🛒 Đặt mua ' + m.ten : '🛒 Đặt mua bộ đầy đủ'; }
+function datMua(m) { $('#muaDau').href = linkMua(m); $('#muaNoi').href = linkMua(m); $('#muaNoi').innerHTML = '<img class="ic" src="icon/mua.png" alt=""> Đặt mua ' + (m ? esc(m.ten) : 'bộ đầy đủ'); }
 
 // ---------- màn chọn môn ----------
 let lopChon = (() => { try { return sessionStorage.getItem('dt_lop') || ''; } catch (e) { return ''; } })(), tuKhoa = '';
@@ -203,21 +220,14 @@ function veTrangChu() {
   const lops = Array.from(new Set(MON.map(m => m.lop))).sort((a, b) => a - b);
   const tongMo = MON.reduce((s, m) => s + m.mo.length, 0);
   $('#noiDung').innerHTML = `
-  <section class="anh-hung">
-    <div class="the-hung"><div class="tem">DÙNG THỬ · CHƯA THANH TOÁN</div>
-      <h1>Chọn môn để làm thử phiếu bài tập</h1>
-      <p>${MON.length} môn từ lớp 1 đến lớp 12. Mỗi môn mở sẵn <b>1 bài học + 1 đề ôn luyện</b> (${tongMo} phiếu) để thầy cô và học sinh làm thử; các phiếu còn lại có trong bộ đầy đủ.</p>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="mua" href="${window.DT_DAT_MUA}" target="_blank" rel="noopener">🛒 Đặt mua</a><a class="nut" href="#ketqua">📊 Xem kết quả làm thử</a></div>
-    </div>
-    <div class="buoc">
-      <div><b>1</b>Bấm vào thẻ môn – lớp cần xem</div>
-      <div><b>2</b>Mở phiếu có dấu ▶ (hoặc sao chép link gửi học sinh)</div>
-      <div><b>3</b>Học sinh nhập họ tên, lớp rồi làm bài</div>
-      <div><b>4</b>Xem điểm ở <a href="#ketqua">Kết quả</a> và <a href="#baocao">Báo cáo chi tiết</a></div>
-    </div>
+  <section class="the-gv">
+    <img class="anh-gv" src="icon/avatar_mau.jpg" alt="Ảnh giáo viên mẫu">
+    <div class="tt-gv"><span class="nhan-mau">THẺ GIÁO VIÊN MẪU</span><b>NGUYỄN THỊ MAI</b>
+      <span>Trường Tiểu học Mẫu · Lớp 3A</span><span>cogiao.mau@example.com · 0900 000 000</span></div>
+    <p class="ghi-gv">Khi mua bộ, thẻ này trên trang và trên mọi phiếu đổi thành tên, ảnh, trường, lớp của thầy cô.</p>
   </section>
   <div class="loc" id="loc"><button class="chip" data-l="">Tất cả</button>${lops.map(l => `<button class="chip" data-l="${l}">Lớp ${l}</button>`).join('')}
-    <input class="tim-kiem" id="tk" placeholder="🔎 Tìm môn…" value="${esc(tuKhoa)}"></div>
+    <input class="tim-kiem" id="tk" placeholder="Tìm môn…" value="${esc(tuKhoa)}"></div>
   <div id="luoiMon"></div>`;
   $('#loc').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; lopChon = b.dataset.l; try { sessionStorage.setItem('dt_lop', lopChon); } catch (x) { } veLuoi(); };
   $('#tk').oninput = e => { tuKhoa = e.target.value; veLuoi(); };
@@ -232,12 +242,12 @@ function veLuoi() {
   $('#luoiMon').innerHTML = Object.keys(nhom).sort((a, b) => a - b).map(l => `
     <h2 class="cap">Lớp ${l} <span>${nhom[l].length} môn</span></h2>
     <div class="luoi">${nhom[l].map(m => `<a class="mon" href="#mon/${m.ma}"><div class="hinh">${hinh(m)}</div><b>${esc(m.ten)}</b>
-      <small><span class="nhan n-mo">▶ ${m.mo.length} phiếu mở</span>${m.tong > m.mo.length ? `<span class="nhan n-khoa">🔒 ${m.tong - m.mo.length} phiếu trong bộ</span>` : ''}</small></a>`).join('')}</div>`).join('')
+      <small><span class="nhan n-mo"><img class="ic" src="icon/mo_phieu.png" alt=""> ${m.mo.length} phiếu mở</span>${m.tong > m.mo.length ? `<span class="nhan n-khoa"><img class="ic" src="icon/khoa.png" alt=""> ${m.tong - m.mo.length} phiếu trong bộ</span>` : ''}</small></a>`).join('')}</div>`).join('')
     || '<p class="cho">Không có môn phù hợp.</p>';
 }
 
 // ---------- màn môn ----------
-function nutMo(s) { return `<span class="nut-nhom"><a class="nut chinh" href="${GOC}${s}/" target="_blank" rel="noopener">▶ Mở</a><button class="nut" data-chep="${s}" title="Sao chép link phiếu">📋 Sao chép link</button></span>`; }
+function nutMo(s) { return `<span class="nut-nhom"><a class="nut chinh" href="${GOC}${s}/" target="_blank" rel="noopener"><img class="ic" src="icon/mo_phieu.png" alt=""> Mở</a><button class="nut" data-chep="${s}" title="Sao chép link phiếu"><img class="ic" src="icon/chep.png" alt=""> Sao chép link</button></span>`; }
 function veMon(ma) {
   const m = MON.find(x => x.ma === ma);
   if (!m) { location.hash = ''; return; }
@@ -246,27 +256,27 @@ function veMon(ma) {
   let stt = 0;
   const dong = m.ds.map(it => {
     if (it.k === 'khoi') return `<div class="khoi">${esc(it.t)}</div>`;
-    if (it.k === 'on') return `<div class="on">📝 ${esc(it.t)}</div>`;
+    if (it.k === 'on') return `<div class="on"><img class="ic" src="icon/de.png" alt=""> ${esc(it.t)}</div>`;
     stt++;
     const de = it.k === 'de', so = de ? 'Đ' : stt;
     if (it.s) return `<div class="dong mo${de ? ' de' : ''}"><span class="so">${so}</span><span class="ten"><b>${esc(it.t)}</b><small>${de ? 'Đề ôn luyện' : 'Phiếu bài học'} · mở để dùng thử</small></span>${nutMo(it.s)}</div>`;
-    return `<div class="dong khoa${de ? ' de' : ''}" data-khoa="1"><span class="so">${so}</span><span class="ten"><b>${esc(it.t)}</b></span><span class="khoa-tag">🔒 Khoá</span></div>`;
+    return `<div class="dong khoa${de ? ' de' : ''}" data-khoa="1"><span class="so">${so}</span><span class="ten"><b>${esc(it.t)}</b></span><span class="khoa-tag"><img class="ic" src="icon/khoa.png" alt=""> Khoá</span></div>`;
   }).join('');
   $('#noiDung').innerHTML = `
     <a class="lui" href="#">← Tất cả môn</a>
     <section class="dau-mon"><div class="hinh">${hinh(m)}</div>
       <div><h1>${esc(m.ten)}</h1><p>${m.mo.length} phiếu mở để dùng thử${khoa > 0 ? ' · ' + khoa + ' phiếu khác có trong bộ đầy đủ' : ''}. Mở phiếu, nhập họ tên và lớp rồi làm bài.</p></div>
-      <a class="mua lon" href="${linkMua(m)}" target="_blank" rel="noopener">🛒 Đặt mua bộ ${esc(m.ten)}</a></section>
-    <h2 class="cap">▶ Mở để dùng thử</h2>
-    <div class="mo-nhanh">${m.mo.map(p => { const de = /(de\d|thpt|ontap|vao10)/.test(p.s); return `<div class="the-mo"><span class="loai">${de ? '📝 Đề ôn luyện' : '📘 Phiếu bài học'}</span><b>${esc(p.t)}</b>${nutMo(p.s)}</div>`; }).join('')}</div>
-    <h2 class="cap">📚 Toàn bộ phiếu của bộ <span>${m.tong} phiếu</span></h2>
-    <div class="ds">${dong}${khoa <= 0 ? `<div class="dong khoa" data-khoa="1"><span class="so">…</span><span class="ten"><b>Các phiếu khác của bộ ${esc(m.ten)}</b></span><span class="khoa-tag">🔒 Khoá</span></div>` : ''}</div>
-    <div class="goi-y"><p>🔓 Muốn mở khoá toàn bộ phiếu, có file báo cáo riêng cho lớp mình và trang quản lý kết quả?</p><a class="mua" href="${linkMua(m)}" target="_blank" rel="noopener">🛒 Đặt mua</a></div>`;
+      <a class="mua lon" href="${linkMua(m)}" target="_blank" rel="noopener"><img class="ic" src="icon/mua.png" alt=""> Đặt mua bộ ${esc(m.ten)}</a></section>
+    <h2 class="cap"><img class="ic" src="icon/mo_phieu.png" alt=""> Mở để dùng thử</h2>
+    <div class="mo-nhanh">${m.mo.map(p => { const de = /(de\d|thpt|ontap|vao10)/.test(p.s); return `<div class="the-mo"><span class="loai">${de ? '<img class="ic" src="icon/de.png" alt=""> Đề ôn luyện' : '<img class="ic" src="icon/bai.png" alt=""> Phiếu bài học'}</span><b>${esc(p.t)}</b>${nutMo(p.s)}</div>`; }).join('')}</div>
+    <h2 class="cap"><img class="ic" src="icon/sach.png" alt=""> Toàn bộ phiếu của bộ <span>${m.tong} phiếu</span></h2>
+    <div class="ds">${dong}${khoa <= 0 ? `<div class="dong khoa" data-khoa="1"><span class="so">…</span><span class="ten"><b>Các phiếu khác của bộ ${esc(m.ten)}</b></span><span class="khoa-tag"><img class="ic" src="icon/khoa.png" alt=""> Khoá</span></div>` : ''}</div>
+    <div class="goi-y"><p><img class="ic" src="icon/mo.png" alt=""> Muốn mở khoá toàn bộ phiếu, có file báo cáo riêng cho lớp mình và trang quản lý kết quả?</p><a class="mua" href="${linkMua(m)}" target="_blank" rel="noopener"><img class="ic" src="icon/mua.png" alt=""> Đặt mua</a></div>`;
   $('#noiDung').onclick = e => {
     const c = e.target.closest('[data-chep]'); if (c) { chep(linkPhieu(c.dataset.chep)); return; }
     const k = e.target.closest('[data-khoa]');
-    if (k) hop('🔒', 'Phiếu này có trong bộ đầy đủ', 'Bản dùng thử chỉ mở 1 bài học và 1 đề ôn luyện mỗi môn. Đặt mua để mở khoá toàn bộ phiếu của bộ ' + esc(m.ten) + '.',
-      `<a class="mua" href="${linkMua(m)}" target="_blank" rel="noopener">🛒 Đặt mua</a>`);
+    if (k) hop('<img src="icon/khoa.png" alt="" style="width:64px;height:64px">', 'Phiếu này có trong bộ đầy đủ', 'Bản dùng thử chỉ mở 1 bài học và 1 đề ôn luyện mỗi môn. Đặt mua để mở khoá toàn bộ phiếu của bộ ' + esc(m.ten) + '.',
+      `<a class="mua" href="${linkMua(m)}" target="_blank" rel="noopener"><img class="ic" src="icon/mua.png" alt=""> Đặt mua</a>`);
   };
 }
 
@@ -288,12 +298,12 @@ async function veKetQua(file, tab) {
   const doiFile = KQ.file !== file; KQ.file = file;
   $('#noiDung').innerHTML = `
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between">
-      <div><h1 style="margin:0;font-size:26px">📊 Kết quả làm thử</h1><div class="ghi">Mỗi tab là một trang của file báo cáo. Học sinh nộp bài → kết quả tự về đây (chỉ xem).</div></div>
+      <div><h1 style="margin:0;font-size:26px"><img class="ic" src="icon/kq.png" alt=""> Kết quả làm thử</h1><div class="ghi">Mỗi tab là một trang của file báo cáo. Học sinh nộp bài → kết quả tự về đây (chỉ xem).</div></div>
       <div class="seg" id="seg">${Object.keys(F).map(k => `<button data-f="${k}" class="${k === file ? 'on' : ''}">${esc(F[k].ten)}<small>${esc(F[k].phu)}</small></button>`).join('')}</div>
     </div>
     <div class="tabs" id="tabs"></div>
-    <div class="thanh-cong-cu"><input class="tim-kiem" id="tkKq" placeholder="🔎 Lọc theo tên, lớp, bài…" value="${esc(KQ.loc)}"><button class="nut" id="lamMoi">⟳ Làm mới</button><span class="ghi" id="ghiKq"></span>
-      <a class="nut" href="#baocao" style="margin-left:auto">📈 Báo cáo chi tiết</a></div>
+    <div class="thanh-cong-cu"><input class="tim-kiem" id="tkKq" placeholder="Lọc theo tên, lớp, bài…" value="${esc(KQ.loc)}"><button class="nut" id="lamMoi"><img class="ic" src="icon/moi.png" alt=""> Làm mới</button><span class="ghi" id="ghiKq"></span>
+      <a class="nut" href="#baocao" style="margin-left:auto"><img class="ic" src="icon/bc.png" alt=""> Báo cáo chi tiết</a></div>
     <div class="khung-bang" id="bang"><div class="cho"><div class="vong"></div>Đang mở file báo cáo…</div></div>`;
   $('#seg').onclick = e => { const b = e.target.closest('button'); if (b) location.hash = 'ketqua/' + b.dataset.f; };
   $('#tkKq').oninput = e => { KQ.loc = e.target.value; KQ.xem = 200; veBang(); };
@@ -308,7 +318,7 @@ async function taiKetQua(file, tab, moi) {
     KQ.ds = ds;
     if (!tab || !ds.some(x => x.ten === tab)) tab = ds.some(x => x.ten === 'Tổng hợp') ? 'Tổng hợp' : ds[0].ten;
     KQ.tab = tab;
-    $('#tabs').innerHTML = ds.map(x => `<button data-t="${esc(x.ten)}" class="${x.ten === tab ? 'on' : ''}${uuTien.includes(x.ten) ? ' chinh' : ''}">${uuTien.includes(x.ten) ? (x.ten === 'Thống kê' ? '📈 ' : '🧾 ') : ''}${esc(tenTab(x.ten))}</button>`).join('');
+    $('#tabs').innerHTML = ds.map(x => `<button data-t="${esc(x.ten)}" class="${x.ten === tab ? 'on' : ''}${uuTien.includes(x.ten) ? ' chinh' : ''}">${uuTien.includes(x.ten) ? (x.ten === 'Thống kê' ? '<img class="ic" src="icon/bc.png" alt=""> ' : '<img class="ic" src="icon/sach.png" alt=""> ') : ''}${esc(tenTab(x.ten))}</button>`).join('');
     $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; history.replaceState(null, '', '#ketqua/' + file + '/' + encodeURIComponent(b.dataset.t)); taiKetQua(file, b.dataset.t, false); };
     const on = $('#tabs .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
     $('#bang').innerHTML = '<div class="cho"><div class="vong"></div>Đang tải trang ' + esc(tenTab(tab)) + '…</div>';
@@ -347,11 +357,11 @@ function veBang() {
 function veBaoCao() {
   datMua(null);
   $('#noiDung').innerHTML = `
-  <section class="bc"><div><div class="tem">DÙNG THỬ · CHƯA THANH TOÁN</div><h1>📈 Báo cáo chi tiết</h1>
+  <section class="bc"><div><div class="tem">DÙNG THỬ · CHƯA THANH TOÁN</div><h1><img class="ic" src="icon/bc.png" alt=""> Báo cáo chi tiết</h1>
     <p class="ghi" style="font-size:15px">Trang quản lý kết quả giống bản thầy cô nhận khi mua – ở bản dùng thử vào thẳng, không cần mã.</p>
     <ul><li>Tổng quan, kết quả từng lượt, báo cáo theo lớp, theo học sinh</li><li>Câu hỏi học sinh hay sai, nhận xét tự động</li><li>Xuất PDF · Word · Excel (bản dùng thử có logo chìm)</li></ul>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="nut chinh" style="padding:12px 20px;font-size:16px" href="baocao/">📈 Mở báo cáo chi tiết</a><a class="mua" href="${window.DT_DAT_MUA}" target="_blank" rel="noopener">🛒 Đặt mua</a></div></div>
-    <div class="anh"><div><span>📊 Tổng quan</span><span>✔</span></div><div><span>🏫 Theo lớp</span><span>✔</span></div><div><span>👦 Theo học sinh</span><span>✔</span></div><div><span>❓ Câu hay sai</span><span>✔</span></div><div><span>⬇ PDF · Word · Excel</span><span>✔</span></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="nut chinh" style="padding:12px 20px;font-size:16px" href="baocao/"><img class="ic" src="icon/bc.png" alt=""> Mở báo cáo chi tiết</a><a class="mua" href="${window.DT_DAT_MUA}" target="_blank" rel="noopener"><img class="ic" src="icon/mua.png" alt=""> Đặt mua</a></div></div>
+    <div class="anh"><div><span><img class="ic" src="icon/kq.png" alt=""> Tổng quan</span><span>✔</span></div><div><span>🏫 Theo lớp</span><span>✔</span></div><div><span>👦 Theo học sinh</span><span>✔</span></div><div><span>❓ Câu hay sai</span><span>✔</span></div><div><span>⬇ PDF · Word · Excel</span><span>✔</span></div></div>
   </section>`;
 }
 
