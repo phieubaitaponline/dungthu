@@ -298,7 +298,7 @@ function tenTab(t) {
     .replace(/^(GK1|CK1|GK2|CN)De(\d+)/, '$1 Đề $2').replace(/_Vao10$/, ' (vào 10)').replace(/_50$/, ' (50 câu)').replace(/CungCo$/, ' củng cố');
   return TEN_MON[m[1]] + ' ' + m[2] + ' · ' + s;
 }
-const KQ = { file: null, tab: null, ds: null, rows: null, loc: '', xem: 200 };
+const KQ = { file: null, tab: null, ds: null, rows: null, loc: '', xem: 200, moiTruoc: true };
 function ketQuaMacDinh() { try { return sessionStorage.getItem('dt_kq') || (lopChon && +lopChon >= 6 ? 'thcs' : 'th'); } catch (e) { return 'th'; } }
 async function veKetQua(file, tab) {
   datMua(null);
@@ -311,11 +311,12 @@ async function veKetQua(file, tab) {
       <div class="seg" id="seg">${Object.keys(F).map(k => `<button data-f="${k}" class="${k === file ? 'on' : ''}">${esc(F[k].ten)}<small>${esc(F[k].phu)}</small></button>`).join('')}</div>
     </div>
     <div class="tabs" id="tabs"></div>
-    <div class="thanh-cong-cu"><input class="tim-kiem" id="tkKq" placeholder="Lọc theo tên, lớp, bài…" value="${esc(KQ.loc)}"><button class="nut" id="lamMoi"><img class="ic" src="icon/moi.png" alt=""> Làm mới</button><span class="ghi" id="ghiKq"></span>
+    <div class="thanh-cong-cu"><input class="tim-kiem" id="tkKq" placeholder="Lọc theo tên, lớp, bài…" value="${esc(KQ.loc)}"><button class="nut" id="lamMoi"><img class="ic" src="icon/moi.png" alt=""> Làm mới</button><button class="nut" id="sapXep" title="Đổi thứ tự dòng"></button><span class="ghi" id="ghiKq"></span>
       <a class="nut" href="#baocao" style="margin-left:auto"><img class="ic" src="icon/bc.png" alt=""> Báo cáo chi tiết</a></div>
     <div class="khung-bang" id="bang"><div class="cho"><div class="vong"></div>Đang mở file báo cáo…</div></div>`;
   $('#seg').onclick = e => { const b = e.target.closest('button'); if (b) location.hash = 'ketqua/' + b.dataset.f; };
   $('#tkKq').oninput = e => { KQ.loc = e.target.value; KQ.xem = 200; veBang(); };
+  $('#sapXep').onclick = () => { KQ.moiTruoc = !KQ.moiTruoc; KQ.xem = 200; veBang(); };
   $('#lamMoi').onclick = () => taiKetQua(file, KQ.tab, true);
   await taiKetQua(file, tab || (doiFile ? null : KQ.tab), false);
 }
@@ -350,6 +351,15 @@ function veBang() {
   const head = thongKe ? null : rows[0];
   let body = thongKe ? rows : rows.slice(1);
   if (!thongKe) body = body.filter(r => r.some(v => String(v).trim()));
+  const nutSx = $('#sapXep');
+  if (nutSx) { nutSx.style.display = thongKe ? 'none' : ''; nutSx.textContent = KQ.moiTruoc ? '⇅ Mới nhất ở trên' : '⇅ Cũ nhất ở trên'; }
+  body = body.map((r, i) => Object.assign(r, { _so: thongKe ? i + 1 : i + 2 }));
+  if (!thongKe) {
+    const ct = head.findIndex(h => /cập nhật|thời gian|ngày nộp|nộp lúc|timestamp/i.test(String(h)));
+    const tg = v => { const m = String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/); return m ? Date.UTC(+m[3], m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)) : null; };
+    if (ct >= 0 && body.some(r => tg(r[ct]) !== null)) body = body.slice().sort((x, y) => ((tg(y[ct]) ?? -1) - (tg(x[ct]) ?? -1)) * (KQ.moiTruoc ? 1 : -1));
+    else if (KQ.moiTruoc) body = body.slice().reverse();
+  }
   const k = khongDau(KQ.loc).trim();
   const loc = k ? body.filter(r => khongDau(r.join(' ')).includes(k)) : body;
   const hien = loc.slice(0, KQ.xem);
@@ -357,7 +367,7 @@ function veBang() {
   const o = v => { const t = String(v).trim(); return t === 'Đ' ? '<td class="d1">Đ</td>' : t === 'Đ2' ? '<td class="d2">Đ2</td>' : t === 'S' ? '<td class="d0">S</td>' : `<td${t.length > 60 ? ' class="dai"' : ''}>${esc(t)}</td>`; };
   $('#bang').innerHTML = `<table class="bang">${head ? `<thead><tr><th>#</th>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${hien.map((r, i) => {
     const tieu = thongKe && r.filter(v => String(v).trim()).length === 1 && i > 0 && !/^\d/.test(r[0]);
-    return `<tr${tieu ? ' class="tieu"' : ''}><td class="so-dong">${thongKe ? i + 1 : body.indexOf(r) + 2}</td>${r.map(o).join('')}</tr>`;
+    return `<tr${tieu ? ' class="tieu"' : ''}><td class="so-dong">${r._so}</td>${r.map(o).join('')}</tr>`;
   }).join('')}</tbody></table>${loc.length > hien.length ? `<div class="cho"><button class="nut" id="xemThem">Xem thêm ${Math.min(200, loc.length - hien.length)} dòng (còn ${loc.length - hien.length})</button></div>` : ''}`;
   const x = $('#xemThem'); if (x) x.onclick = () => { KQ.xem += 200; veBang(); };
 }
