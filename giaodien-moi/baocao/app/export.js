@@ -5,7 +5,7 @@ function tieuDeBC() {
   return { ten: r.title, phu: (r.sub ? r.sub + ' · ' : '') + 'BẢN DÙNG THỬ – CHƯA THANH TOÁN · Xuất ngày ' + dtstr(new Date()) };
 }
 // ---------- BẢN DÙNG THỬ 20/12/2026: logo chìm + nút Đặt mua trong mọi tệp xuất ----------
-const DT_CHU_CHIM = ['📒 PHIẾU BÀI TẬP ONLINE', 'BẢN DÙNG THỬ · CHƯA THANH TOÁN'];
+const DT_CHU_CHIM = ['PHIẾU BÀI TẬP ONLINE', 'BẢN DÙNG THỬ · CHƯA THANH TOÁN'];
 function dtVeChim(g, w, h, dam) {      // vẽ chữ chìm chéo lặp lại lên canvas
   g.save(); g.globalAlpha = dam || 0.11; g.fillStyle = '#6b4ee6'; g.textAlign = 'center';
   const co = Math.max(16, Math.round(w / 26));

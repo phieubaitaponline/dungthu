@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phiếu bài tập Online – Bản dùng thử</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📒</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FFC94D'/%3E%3Cpath d='M7 12l3 3 7-7' fill='none' stroke='%232a1f00' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="Làm thử miễn phí phiếu bài tập online lớp 1–12: học sinh nhập tên làm bài, tự chấm điểm, kết quả về file Google Sheet. Xem kết quả và báo cáo chi tiết ngay trên trang.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://phieubaitaponline.github.io/dungthu/giaodien-moi/">
+<meta property="og:title" content="Phiếu bài tập Online – Bản dùng thử">
+<meta property="og:description" content="Làm thử miễn phí phiếu bài tập lớp 1–12. Tự chấm điểm, kết quả về file Google Sheet, có báo cáo chi tiết.">
+<meta property="og:image" content="https://phieubaitaponline.github.io/dungthu/giaodien-moi/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <style>
 :root{--nen:#FFF9F3;--chu:#2E2A47;--phu:#6B6785;--tim:#7C6CF0;--tim2:#EEEAFF;--hong:#FF8FAB;--hong2:#FFE4EC;--xanh:#3CC6A5;--xanh2:#DDF7EF;
   --vang:#FFC94D;--vang2:#FFF3D1;--lam:#5BA8F5;--lam2:#E1EFFF;--cam:#FF8A5B;--vien:#EFE8F7;--bong:0 6px 22px rgba(124,108,240,.12)}
@@ -14,7 +22,7 @@ body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.5 "Segoe UI",sy
   background-image:radial-gradient(circle at 8% 4%,#FFE4EC 0,transparent 260px),radial-gradient(circle at 96% 10%,#E1EFFF 0,transparent 300px),radial-gradient(circle at 50% 100%,#DDF7EF 0,transparent 380px);background-attachment:fixed}
 /* logo chìm */
 .chim{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Cg transform='rotate(-24 210 130)' fill='%237C6CF0' font-family='Arial' font-weight='700' text-anchor='middle'%3E%3Ctext x='210' y='118' font-size='26'%3E%F0%9F%93%92 PHI%E1%BA%BEU B%C3%80I T%E1%BA%ACP ONLINE%3C/text%3E%3Ctext x='210' y='152' font-size='19'%3EB%E1%BA%A2N D%C3%99NG TH%E1%BB%AC %C2%B7 CH%C6%AFA THANH TO%C3%81N%3C/text%3E%3C/g%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Cg transform='rotate(-24 210 130)' fill='%237C6CF0' font-family='Arial' font-weight='700' text-anchor='middle'%3E%3Ctext x='210' y='118' font-size='26'%3EPHI%E1%BA%BEU B%C3%80I T%E1%BA%ACP ONLINE%3C/text%3E%3Ctext x='210' y='152' font-size='19'%3EB%E1%BA%A2N D%C3%99NG TH%E1%BB%AC %C2%B7 CH%C6%AFA THANH TO%C3%81N%3C/text%3E%3C/g%3E%3C/svg%3E")}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
 .dau{position:sticky;top:0;z-index:40;background:rgba(255,249,243,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--vien)}
@@ -45,7 +53,8 @@ main{max-width:1180px;margin:0 auto;padding:18px 16px 90px;position:relative}
 .chip{border:1px solid var(--vien);background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;color:var(--phu);font-size:14.5px}
 .chip.on{background:var(--tim);border-color:var(--tim);color:#fff}
 .ic{width:1.35em;height:1.35em;vertical-align:-.3em;object-fit:contain;flex:none}
-.logo i img{width:34px;height:34px}
+.logo i{background:none!important}
+.logo i img{width:42px;height:42px;filter:drop-shadow(0 3px 6px rgba(255,170,0,.35))}
 .the-gv{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;border:1px solid var(--vien);box-shadow:var(--bong);padding:14px 18px;margin:6px 0 16px;flex-wrap:wrap}
 .anh-gv{width:74px;height:74px;border-radius:50%;object-fit:cover;border:4px solid var(--tim2)}
 .tt-gv{display:flex;flex-direction:column;line-height:1.35;flex:1 1 180px;min-width:0}
@@ -175,7 +184,7 @@ table.bang{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:
 <body>
 <div class="chim" aria-hidden="true"></div>
 <header class="dau"><div class="dau-in">
-  <a class="logo" href="#"><i><img src="icon/logo.png" alt=""></i><span><b>Phiếu bài tập Online</b><small>BẢN DÙNG THỬ</small></span></a>
+  <a class="logo" href="#"><i><img src="icon/logo.svg" alt=""></i><span><b>Phiếu bài tập Online</b><small>BẢN DÙNG THỬ</small></span></a>
   <nav class="dh">
     <a href="#" data-v="phieu"><img class="ic" src="icon/sach.png" alt=""> Phiếu bài tập</a>
     <a href="#ketqua" data-v="ketqua"><img class="ic" src="icon/kq.png" alt=""> Kết quả</a>
