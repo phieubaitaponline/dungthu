@@ -109,6 +109,10 @@ main{max-width:1180px;margin:0 auto;padding:18px 16px 90px;position:relative}
 .goi-y{margin:16px 0;background:linear-gradient(135deg,#FFE4EC,#FFF3D1);border-radius:20px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .goi-y p{margin:0;flex:1;min-width:220px}
 /* kết quả */
+.menu-excel{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--vien);border-radius:14px;box-shadow:var(--bong);padding:6px;min-width:250px}
+.menu-excel a{display:block;white-space:nowrap;padding:9px 12px;border-radius:10px;text-decoration:none;font-weight:700}
+.menu-excel a small{color:var(--phu);font-weight:500;margin-left:4px}
+.menu-excel a:hover{background:#F4F0FF}
 .seg{display:inline-flex;background:#fff;border:1px solid var(--vien);border-radius:999px;padding:4px;gap:4px;box-shadow:var(--bong)}
 .seg button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font-weight:700;color:var(--phu)}
 .seg button.on{background:var(--tim);color:#fff}
@@ -298,42 +302,66 @@ function tenTab(t) {
     .replace(/^(GK1|CK1|GK2|CN)De(\d+)/, '$1 Đề $2').replace(/_Vao10$/, ' (vào 10)').replace(/_50$/, ' (50 câu)').replace(/CungCo$/, ' củng cố');
   return TEN_MON[m[1]] + ' ' + m[2] + ' · ' + s;
 }
-const KQ = { file: null, tab: null, ds: null, rows: null, loc: '', xem: 200, moiTruoc: true };
-function ketQuaMacDinh() { try { return sessionStorage.getItem('dt_kq') || (lopChon && +lopChon >= 6 ? 'thcs' : 'th'); } catch (e) { return 'th'; } }
-async function veKetQua(file, tab) {
+const KQ = { tab: null, ds: null, rows: null, loc: '', xem: 200, moiTruoc: true };
+const GOP = ['Thống kê', 'Tổng hợp', 'Các lần làm'];
+function linkSheet(f) { return 'https://docs.google.com/spreadsheets/d/' + F[f].id + '/htmlview'; }
+async function veKetQua(a, b) {
   datMua(null);
-  file = F[file] ? file : ketQuaMacDinh();
-  try { sessionStorage.setItem('dt_kq', file); } catch (e) { }
-  const doiFile = KQ.file !== file; KQ.file = file;
+  // #ketqua/<tab> (bản cũ #ketqua/th|thcs/<tab> vẫn mở được)
+  const tab = a && F[a] ? (b || null) : (a ? [a, b].filter(Boolean).join('/') : null);
   $('#noiDung').innerHTML = `
-    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between">
-      <div><h1 style="margin:0;font-size:26px"><img class="ic" src="icon/kq.png" alt=""> Kết quả làm thử</h1><div class="ghi">Mỗi tab là một trang của file báo cáo. Học sinh nộp bài → kết quả tự về đây (chỉ xem).</div></div>
-      <div class="seg" id="seg">${Object.keys(F).map(k => `<button data-f="${k}" class="${k === file ? 'on' : ''}">${esc(F[k].ten)}<small>${esc(F[k].phu)}</small></button>`).join('')}</div>
-    </div>
+    <div><h1 style="margin:0;font-size:26px"><img class="ic" src="icon/kq.png" alt=""> Kết quả làm thử</h1><div class="ghi">Mỗi tab là một trang của file báo cáo. Học sinh nộp bài → kết quả tự về đây (chỉ xem).</div></div>
     <div class="tabs" id="tabs"></div>
     <div class="thanh-cong-cu"><input class="tim-kiem" id="tkKq" placeholder="Lọc theo tên, lớp, bài…" value="${esc(KQ.loc)}"><button class="nut" id="lamMoi"><img class="ic" src="icon/moi.png" alt=""> Làm mới</button><button class="nut" id="sapXep" title="Đổi thứ tự dòng"></button><span class="ghi" id="ghiKq"></span>
-      <a class="nut" href="#baocao" style="margin-left:auto"><img class="ic" src="icon/bc.png" alt=""> Báo cáo chi tiết</a></div>
+      <span class="excel" style="margin-left:auto;position:relative"><button class="nut" id="nutExcel"><img class="ic" src="icon/bc.png" alt=""> Báo cáo Excel</button><span class="menu-excel" id="menuExcel" hidden></span></span></div>
     <div class="khung-bang" id="bang"><div class="cho"><div class="vong"></div>Đang mở file báo cáo…</div></div>`;
-  $('#seg').onclick = e => { const b = e.target.closest('button'); if (b) location.hash = 'ketqua/' + b.dataset.f; };
   $('#tkKq').oninput = e => { KQ.loc = e.target.value; KQ.xem = 200; veBang(); };
   $('#sapXep').onclick = () => { KQ.moiTruoc = !KQ.moiTruoc; KQ.xem = 200; veBang(); };
-  $('#lamMoi').onclick = () => taiKetQua(file, KQ.tab, true);
-  await taiKetQua(file, tab || (doiFile ? null : KQ.tab), false);
+  $('#lamMoi').onclick = () => taiKetQua(KQ.tab, true);
+  $('#nutExcel').onclick = e => {
+    e.stopPropagation();
+    const x = (KQ.ds || []).find(y => y.ten === KQ.tab);
+    const fs = x && x.f ? [x.f] : Object.keys(F);
+    if (fs.length === 1) { window.open(linkSheet(fs[0]), '_blank', 'noopener'); return; }
+    const m = $('#menuExcel');
+    m.innerHTML = fs.map(f => `<a href="${linkSheet(f)}" target="_blank" rel="noopener">File báo cáo ${esc(F[f].ten)} <small>${esc(F[f].phu)}</small></a>`).join('');
+    m.hidden = !m.hidden;
+  };
+  document.addEventListener('click', () => { const m = $('#menuExcel'); if (m) m.hidden = true; });
+  await taiKetQua(tab || KQ.tab, false);
 }
-async function taiKetQua(file, tab, moi) {
+function gopBang(ds) {   // ds: [[rows, tenFile]] – ghép theo tên cột của dòng đầu
+  const dau = [];
+  ds.forEach(([r]) => { if (r && r[0]) r[0].forEach(h => { h = String(h).trim(); if (h && !dau.includes(h)) dau.push(h); }); });
+  const out = [dau];
+  ds.forEach(([r]) => {
+    if (!r || !r.length) return;
+    const vt = r[0].map(h => dau.indexOf(String(h).trim()));
+    r.slice(1).forEach(d => { const o = dau.map(() => ''); d.forEach((v, j) => { if (vt[j] >= 0) o[vt[j]] = v; }); out.push(o); });
+  });
+  return out;
+}
+async function taiKetQua(tab, moi) {
   try {
-    const ds = (await DT_BANG.dsTrang(F[file].id, moi)).filter(x => !/^(Link bài tập|Hàng đợi)$/.test(x.ten));
-    const uuTien = ['Thống kê', 'Tổng hợp', 'Các lần làm'];
-    ds.sort((a, b) => ((uuTien.indexOf(a.ten) + 1 || 99) - (uuTien.indexOf(b.ten) + 1 || 99)));
+    const fs = Object.keys(F);
+    const dsF = await Promise.all(fs.map(f => DT_BANG.dsTrang(F[f].id, moi).then(d => d.filter(x => !/^(Link bài tập|Hàng đợi)$/.test(x.ten)).map(x => ({ ten: x.ten, gid: x.gid, f })))));
+    const ds = [];
+    GOP.forEach(g => { const nguon = dsF.flat().filter(x => x.ten === g); if (nguon.length) ds.push({ ten: g, nguon }); });
+    dsF.flat().filter(x => !GOP.includes(x.ten)).forEach(x => ds.push(ds.some(y => y.ten === x.ten) ? Object.assign({}, x, { ten: x.ten + ' (' + F[x.f].ten + ')' }) : x));
     KQ.ds = ds;
     if (!tab || !ds.some(x => x.ten === tab)) tab = ds.some(x => x.ten === 'Tổng hợp') ? 'Tổng hợp' : ds[0].ten;
     KQ.tab = tab;
-    $('#tabs').innerHTML = ds.map(x => `<button data-t="${esc(x.ten)}" class="${x.ten === tab ? 'on' : ''}${uuTien.includes(x.ten) ? ' chinh' : ''}">${uuTien.includes(x.ten) ? (x.ten === 'Thống kê' ? '<img class="ic" src="icon/bc.png" alt=""> ' : '<img class="ic" src="icon/sach.png" alt=""> ') : ''}${esc(tenTab(x.ten))}</button>`).join('');
-    $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; history.replaceState(null, '', '#ketqua/' + file + '/' + encodeURIComponent(b.dataset.t)); taiKetQua(file, b.dataset.t, false); };
+    $('#tabs').innerHTML = ds.map(x => `<button data-t="${esc(x.ten)}" class="${x.ten === tab ? 'on' : ''}${GOP.includes(x.ten) ? ' chinh' : ''}">${GOP.includes(x.ten) ? (x.ten === 'Thống kê' ? '<img class="ic" src="icon/bc.png" alt=""> ' : '<img class="ic" src="icon/sach.png" alt=""> ') : ''}${esc(tenTab(x.ten))}</button>`).join('');
+    $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; history.replaceState(null, '', '#ketqua/' + encodeURIComponent(b.dataset.t)); taiKetQua(b.dataset.t, false); };
     const on = $('#tabs .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
     $('#bang').innerHTML = '<div class="cho"><div class="vong"></div>Đang tải trang ' + esc(tenTab(tab)) + '…</div>';
     const x = ds.find(y => y.ten === tab);
-    KQ.rows = await DT_BANG.trang(F[file].id, x.gid, moi);
+    if (x.nguon) {
+      const ph = await Promise.all(x.nguon.map(n => DT_BANG.trang(F[n.f].id, n.gid, moi).then(r => [r, n.f], () => [null, n.f])));
+      if (tab === 'Thống kê') KQ.rows = ph.flatMap(([r, f]) => r ? [[F[f].ten + ' (' + F[f].phu + ')'], ...r, ['']] : []);
+      else KQ.rows = gopBang(ph);
+    } else KQ.rows = await DT_BANG.trang(F[x.f].id, x.gid, moi);
+    if (tab !== KQ.tab) return;
     KQ.xem = 200;
     veBang();
   } catch (e) {
@@ -366,7 +394,7 @@ function veBang() {
   $('#ghiKq').textContent = thongKe ? '' : (k ? loc.length + '/' + body.length + ' dòng' : body.length + ' dòng');
   const o = v => { const t = String(v).trim(); return t === 'Đ' ? '<td class="d1">Đ</td>' : t === 'Đ2' ? '<td class="d2">Đ2</td>' : t === 'S' ? '<td class="d0">S</td>' : `<td${t.length > 60 ? ' class="dai"' : ''}>${esc(t)}</td>`; };
   $('#bang').innerHTML = `<table class="bang">${head ? `<thead><tr><th>#</th>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${hien.map((r, i) => {
-    const tieu = thongKe && r.filter(v => String(v).trim()).length === 1 && i > 0 && !/^\d/.test(r[0]);
+    const tieu = thongKe && r.filter(v => String(v).trim()).length === 1 && !/^\d/.test(r[0]);
     return `<tr${tieu ? ' class="tieu"' : ''}><td class="so-dong">${r._so}</td>${r.map(o).join('')}</tr>`;
   }).join('')}</tbody></table>${loc.length > hien.length ? `<div class="cho"><button class="nut" id="xemThem">Xem thêm ${Math.min(200, loc.length - hien.length)} dòng (còn ${loc.length - hien.length})</button></div>` : ''}`;
   const x = $('#xemThem'); if (x) x.onclick = () => { KQ.xem += 200; veBang(); };
@@ -391,7 +419,7 @@ function dieuHuong() {
   document.querySelectorAll('.dh a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   $('#noiDung').onclick = null;
   if (h[0] === 'mon') veMon(h[1]);
-  else if (h[0] === 'ketqua') veKetQua(h[1], h.slice(2).join('/') || null);
+  else if (h[0] === 'ketqua') veKetQua(h[1] || null, h.slice(2).join('/') || null);
   else if (h[0] === 'baocao') veBaoCao();
   else veTrangChu();
   window.scrollTo(0, 0);
