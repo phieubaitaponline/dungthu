@@ -39,9 +39,11 @@ window.DT_DAT_MUA = 'https://phieubaitaponline.github.io/#mua';
   }
   function docHtml(t) {
     const d = new DOMParser().parseFromString(t, 'text/html');
-    const bang = d.querySelector('table.waffle') || d.querySelector('table');
-    if (!bang) throw new Error('Không đọc được trang trong file báo cáo.');
-    return Array.from(bang.querySelectorAll('tbody tr')).map(tr => {
+    // trang dài bị Google chia thành nhiều bảng 200 dòng: ghép tất cả
+    let bang = Array.from(d.querySelectorAll('table.waffle'));
+    if (!bang.length) bang = Array.from(d.querySelectorAll('table')).slice(0, 1);
+    if (!bang.length) throw new Error('Không đọc được trang trong file báo cáo.');
+    return bang.flatMap(b => Array.from(b.querySelectorAll('tbody tr'))).map(tr => {
       const r = [];
       Array.from(tr.children).forEach(o => {
         if (o.tagName !== 'TD') return;
